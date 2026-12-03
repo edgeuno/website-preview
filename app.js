@@ -31,7 +31,7 @@
       var v = norm(q.value.trim()), n = 0;
       rows.forEach(function (r) { var hit = !v || norm(r.dataset.s).indexOf(v) > -1; r.hidden = !hit; if (hit) n++; });
       document.querySelectorAll('.country').forEach(function (c) { c.hidden = !c.querySelector('.site-row:not([hidden])'); });
-      count.textContent = n + (n === 1 ? ' site' : ' sites');
+      count.textContent = n === 1 ? count.dataset.one : count.dataset.many.replace('{n}', n);
     });
   }
 
@@ -40,7 +40,7 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form), g = function (k) { return (d.get(k) || '').toString(); };
-    var to = { Support: 'support@edgeuno.com', 'Media relations': 'marketing@edgeuno.com' }[g('topic')] || 'sales@edgeuno.com';
+    var to = ['sales@edgeuno.com', 'support@edgeuno.com', 'marketing@edgeuno.com'][form.elements.topic.selectedIndex] || 'sales@edgeuno.com';
     var subject = '[' + g('topic') + '] ' + g('company') + (g('product') ? ' / ' + g('product') : '');
     var text = g('message') + '\n\n' + g('first') + ' ' + g('last') + '\n' + g('company') + ', ' + g('country') + '\n' + g('email');
     window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
