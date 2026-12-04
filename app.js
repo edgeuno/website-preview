@@ -249,13 +249,18 @@
   if (!sget('e1-chat-closed') && get('e1-chat') !== 'done') setTimeout(function () { if (panel.hidden) open(); }, 1500);
 })();
 
-/* Build stamp */
+/* Footer base: last update and version in place of the sign-off, plus the legal links. Keeps pages published earlier in line. */
 (function () {
-  var B = {"v":"0.34","iso":"2026-12-04T12:38:59.927Z","time":"07:38","date":{"en":"4 Dec 2026","es":"4 dic 2026","pt":"4 de dez. de 2026","zh":"2026年12月4日"}}, lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
-  var L = { en: ['Updated', 'Version'], es: ['Actualizado', 'Versión'], pt: ['Atualizado', 'Versão'], zh: ['更新于', '版本'] }[lang] || ['Updated', 'Version'];
-  var base = document.querySelector('.foot-base'); if (!base || document.querySelector('.build-stamp')) return;
-  var p = document.createElement('p'); p.className = 'build-stamp';
-  var t = document.createElement('time'); t.dateTime = B.iso; t.textContent = (B.date[lang] || B.date.en) + ', ' + B.time + ' ET';
-  p.appendChild(document.createTextNode(L[0] + ' ')); p.appendChild(t); p.appendChild(document.createTextNode(' · ' + L[1] + ' ' + B.v));
-  base.parentNode.insertBefore(p, base.nextSibling);
+  var B = {"v":"0.35","iso":"2026-12-04T12:44:41.723Z","time":"07:44","date":{"en":"4 Dec 2026","es":"4 dic 2026","pt":"4 de dez. de 2026","zh":"2026年12月4日"}}, F = {"en":["Updated","Version","Legal","Privacy","Terms","Cookies"],"es":["Actualizado","Versión","Legal","Privacidad","Términos","Cookies"],"pt":["Atualizado","Versão","Legal","Privacidade","Termos","Cookies"],"zh":["更新于","版本","法律","隐私","条款","Cookie"]}, G = ["legal-privacy-policy.html","legal-terms-and-conditions.html","legal-cookie-policy.html"], lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+  var L = F[lang] || F.en, base = document.querySelector('.foot-base'); if (!base) return;
+  var me = document.querySelector('script[src$="app.js"]'), root = me ? me.getAttribute('src').replace(/app\.js$/, '') : '';
+  var old = base.querySelector('.signoff'), stamp = document.querySelector('.build-stamp');
+  if (!stamp) { stamp = document.createElement('span'); stamp.className = 'build-stamp'; if (old) old.parentNode.parentNode.replaceChild(stamp, old.parentNode); else base.appendChild(stamp); }
+  stamp.textContent = ''; var t = document.createElement('time'); t.dateTime = B.iso; t.textContent = (B.date[lang] || B.date.en) + ', ' + B.time + ' ET';
+  stamp.appendChild(document.createTextNode(L[0] + ' ')); stamp.appendChild(t); stamp.appendChild(document.createTextNode(' · ' + L[1] + ' ' + B.v));
+  if (!base.querySelector('.foot-legal') && base.firstElementChild) {
+    var g = document.createElement('span'); g.className = 'foot-legal';
+    [['legal.html', L[2]], [root + G[0], L[3]], [root + G[1], L[4]], [root + G[2], L[5]]].forEach(function (x) { g.appendChild(document.createTextNode('  ·  ')); var a = document.createElement('a'); a.href = x[0]; a.textContent = x[1]; g.appendChild(a); });
+    base.firstElementChild.appendChild(g);
+  }
 })();

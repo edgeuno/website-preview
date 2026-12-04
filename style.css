@@ -516,4 +516,5 @@ img, svg, video { max-width: 100%; }
 @media print { .chat-launch, .chat-teaser, .chat-panel { display: none; } }
 
 /* Build stamp: last update and version, at the very bottom */
-.build-stamp { margin: 14px 0 0; font: 400 0.7rem var(--mono); letter-spacing: .04em; color: #D8F3F3; opacity: .5; text-align: right; }
+.build-stamp { font: 400 0.72rem var(--mono); letter-spacing: .03em; color: #D8F3F3; opacity: .6; }
+.foot-legal a { color: inherit; }
