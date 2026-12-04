@@ -251,7 +251,7 @@
 
 /* Footer base: last update and version in place of the sign-off, plus the legal links. Keeps pages published earlier in line. */
 (function () {
-  var B = {"v":"0.35","iso":"2026-12-04T12:44:41.723Z","time":"07:44","date":{"en":"4 Dec 2026","es":"4 dic 2026","pt":"4 de dez. de 2026","zh":"2026年12月4日"}}, F = {"en":["Updated","Version","Legal","Privacy","Terms","Cookies"],"es":["Actualizado","Versión","Legal","Privacidad","Términos","Cookies"],"pt":["Atualizado","Versão","Legal","Privacidade","Termos","Cookies"],"zh":["更新于","版本","法律","隐私","条款","Cookie"]}, G = ["legal-privacy-policy.html","legal-terms-and-conditions.html","legal-cookie-policy.html"], lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+  var B = {"v":"0.36","iso":"2026-12-04T12:47:20.864Z","time":"07:47","date":{"en":"4 Dec 2026","es":"4 dic 2026","pt":"4 de dez. de 2026","zh":"2026年12月4日"}}, F = {"en":["Updated","Version","Legal","Privacy","Terms","Cookies"],"es":["Actualizado","Versión","Legal","Privacidad","Términos","Cookies"],"pt":["Atualizado","Versão","Legal","Privacidade","Termos","Cookies"],"zh":["更新于","版本","法律","隐私","条款","Cookie"]}, G = ["legal-privacy-policy.html","legal-terms-and-conditions.html","legal-cookie-policy.html"], lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
   var L = F[lang] || F.en, base = document.querySelector('.foot-base'); if (!base) return;
   var me = document.querySelector('script[src$="app.js"]'), root = me ? me.getAttribute('src').replace(/app\.js$/, '') : '';
   var old = base.querySelector('.signoff'), stamp = document.querySelector('.build-stamp');
