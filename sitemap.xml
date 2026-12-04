@@ -4,6 +4,7 @@
   <url><loc>https://edgeuno.com/ai-connectivity.html</loc></url>
   <url><loc>https://edgeuno.com/argentina.html</loc></url>
   <url><loc>https://edgeuno.com/article.html</loc></url>
+  <url><loc>https://edgeuno.com/backup.html</loc></url>
   <url><loc>https://edgeuno.com/bare-metal.html</loc></url>
   <url><loc>https://edgeuno.com/bgp.html</loc></url>
   <url><loc>https://edgeuno.com/blog-americas-data-center-boom-ai-infrastructure-2026.html</loc></url>
@@ -19,6 +20,7 @@
   <url><loc>https://edgeuno.com/careers.html</loc></url>
   <url><loc>https://edgeuno.com/chile.html</loc></url>
   <url><loc>https://edgeuno.com/cloud-connect.html</loc></url>
+  <url><loc>https://edgeuno.com/cloud.html</loc></url>
   <url><loc>https://edgeuno.com/colombia.html</loc></url>
   <url><loc>https://edgeuno.com/contact.html</loc></url>
   <url><loc>https://edgeuno.com/customers.html</loc></url>
@@ -34,6 +36,7 @@
   <url><loc>https://edgeuno.com/giveback.html</loc></url>
   <url><loc>https://edgeuno.com/gpu.html</loc></url>
   <url><loc>https://edgeuno.com/</loc></url>
+  <url><loc>https://edgeuno.com/inference-exchange.html</loc></url>
   <url><loc>https://edgeuno.com/insights.html</loc></url>
   <url><loc>https://edgeuno.com/ip-transit.html</loc></url>
   <url><loc>https://edgeuno.com/legal-anti-corruption-policy.html</loc></url>
@@ -62,6 +65,7 @@
   <url><loc>https://edgeuno.com/news-vpp.html</loc></url>
   <url><loc>https://edgeuno.com/news.html</loc></url>
   <url><loc>https://edgeuno.com/peru.html</loc></url>
+  <url><loc>https://edgeuno.com/pricing.html</loc></url>
   <url><loc>https://edgeuno.com/puerto-rico.html</loc></url>
   <url><loc>https://edgeuno.com/security.html</loc></url>
   <url><loc>https://edgeuno.com/serve.html</loc></url>
@@ -78,10 +82,13 @@
   <url><loc>https://edgeuno.com/turkey.html</loc></url>
   <url><loc>https://edgeuno.com/united-kingdom.html</loc></url>
   <url><loc>https://edgeuno.com/usa.html</loc></url>
+  <url><loc>https://edgeuno.com/vpc.html</loc></url>
   <url><loc>https://edgeuno.com/wave.html</loc></url>
+  <url><loc>https://edgeuno.com/white-label.html</loc></url>
   <url><loc>https://edgeuno.com/es/about.html</loc></url>
   <url><loc>https://edgeuno.com/es/ai-connectivity.html</loc></url>
   <url><loc>https://edgeuno.com/es/argentina.html</loc></url>
+  <url><loc>https://edgeuno.com/es/backup.html</loc></url>
   <url><loc>https://edgeuno.com/es/bare-metal.html</loc></url>
   <url><loc>https://edgeuno.com/es/bgp.html</loc></url>
   <url><loc>https://edgeuno.com/es/bolivia.html</loc></url>
@@ -90,6 +97,7 @@
   <url><loc>https://edgeuno.com/es/careers.html</loc></url>
   <url><loc>https://edgeuno.com/es/chile.html</loc></url>
   <url><loc>https://edgeuno.com/es/cloud-connect.html</loc></url>
+  <url><loc>https://edgeuno.com/es/cloud.html</loc></url>
   <url><loc>https://edgeuno.com/es/colombia.html</loc></url>
   <url><loc>https://edgeuno.com/es/contact.html</loc></url>
   <url><loc>https://edgeuno.com/es/customers.html</loc></url>
@@ -105,22 +113,27 @@
   <url><loc>https://edgeuno.com/es/giveback.html</loc></url>
   <url><loc>https://edgeuno.com/es/gpu.html</loc></url>
   <url><loc>https://edgeuno.com/es/</loc></url>
+  <url><loc>https://edgeuno.com/es/inference-exchange.html</loc></url>
   <url><loc>https://edgeuno.com/es/insights.html</loc></url>
   <url><loc>https://edgeuno.com/es/ip-transit.html</loc></url>
   <url><loc>https://edgeuno.com/es/legal.html</loc></url>
   <url><loc>https://edgeuno.com/es/locations.html</loc></url>
   <url><loc>https://edgeuno.com/es/mexico.html</loc></url>
   <url><loc>https://edgeuno.com/es/peru.html</loc></url>
+  <url><loc>https://edgeuno.com/es/pricing.html</loc></url>
   <url><loc>https://edgeuno.com/es/puerto-rico.html</loc></url>
   <url><loc>https://edgeuno.com/es/security.html</loc></url>
   <url><loc>https://edgeuno.com/es/serve.html</loc></url>
   <url><loc>https://edgeuno.com/es/turkey.html</loc></url>
   <url><loc>https://edgeuno.com/es/united-kingdom.html</loc></url>
   <url><loc>https://edgeuno.com/es/usa.html</loc></url>
+  <url><loc>https://edgeuno.com/es/vpc.html</loc></url>
   <url><loc>https://edgeuno.com/es/wave.html</loc></url>
+  <url><loc>https://edgeuno.com/es/white-label.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/about.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/ai-connectivity.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/argentina.html</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/backup.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/bare-metal.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/bgp.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/bolivia.html</loc></url>
@@ -129,6 +142,7 @@
   <url><loc>https://edgeuno.com/pt-br/careers.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/chile.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/cloud-connect.html</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/cloud.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/colombia.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/contact.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/customers.html</loc></url>
@@ -144,22 +158,27 @@
   <url><loc>https://edgeuno.com/pt-br/giveback.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/gpu.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/inference-exchange.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/insights.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/ip-transit.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/legal.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/locations.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/mexico.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/peru.html</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/pricing.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/puerto-rico.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/security.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/serve.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/turkey.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/united-kingdom.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/usa.html</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/vpc.html</loc></url>
   <url><loc>https://edgeuno.com/pt-br/wave.html</loc></url>
+  <url><loc>https://edgeuno.com/pt-br/white-label.html</loc></url>
   <url><loc>https://edgeuno.com/zh/about.html</loc></url>
   <url><loc>https://edgeuno.com/zh/ai-connectivity.html</loc></url>
   <url><loc>https://edgeuno.com/zh/argentina.html</loc></url>
+  <url><loc>https://edgeuno.com/zh/backup.html</loc></url>
   <url><loc>https://edgeuno.com/zh/bare-metal.html</loc></url>
   <url><loc>https://edgeuno.com/zh/bgp.html</loc></url>
   <url><loc>https://edgeuno.com/zh/bolivia.html</loc></url>
@@ -168,6 +187,7 @@
   <url><loc>https://edgeuno.com/zh/careers.html</loc></url>
   <url><loc>https://edgeuno.com/zh/chile.html</loc></url>
   <url><loc>https://edgeuno.com/zh/cloud-connect.html</loc></url>
+  <url><loc>https://edgeuno.com/zh/cloud.html</loc></url>
   <url><loc>https://edgeuno.com/zh/colombia.html</loc></url>
   <url><loc>https://edgeuno.com/zh/contact.html</loc></url>
   <url><loc>https://edgeuno.com/zh/customers.html</loc></url>
@@ -183,17 +203,21 @@
   <url><loc>https://edgeuno.com/zh/giveback.html</loc></url>
   <url><loc>https://edgeuno.com/zh/gpu.html</loc></url>
   <url><loc>https://edgeuno.com/zh/</loc></url>
+  <url><loc>https://edgeuno.com/zh/inference-exchange.html</loc></url>
   <url><loc>https://edgeuno.com/zh/insights.html</loc></url>
   <url><loc>https://edgeuno.com/zh/ip-transit.html</loc></url>
   <url><loc>https://edgeuno.com/zh/legal.html</loc></url>
   <url><loc>https://edgeuno.com/zh/locations.html</loc></url>
   <url><loc>https://edgeuno.com/zh/mexico.html</loc></url>
   <url><loc>https://edgeuno.com/zh/peru.html</loc></url>
+  <url><loc>https://edgeuno.com/zh/pricing.html</loc></url>
   <url><loc>https://edgeuno.com/zh/puerto-rico.html</loc></url>
   <url><loc>https://edgeuno.com/zh/security.html</loc></url>
   <url><loc>https://edgeuno.com/zh/serve.html</loc></url>
   <url><loc>https://edgeuno.com/zh/turkey.html</loc></url>
   <url><loc>https://edgeuno.com/zh/united-kingdom.html</loc></url>
   <url><loc>https://edgeuno.com/zh/usa.html</loc></url>
+  <url><loc>https://edgeuno.com/zh/vpc.html</loc></url>
   <url><loc>https://edgeuno.com/zh/wave.html</loc></url>
+  <url><loc>https://edgeuno.com/zh/white-label.html</loc></url>
 </urlset>
