@@ -357,3 +357,11 @@ td a { color: var(--midnight); }
   .g4, .sol, .tools, .people { grid-template-columns: 1fr; }
   .hero-actions .btn, .cta-actions .btn { width: 100%; justify-content: center; }
 }
+
+.site-row[hidden], .country[hidden] { display: none; }
+.site-row { grid-template-columns: 70px minmax(110px, 1fr) 2fr auto; }
+.site-inquiry { align-self: center; text-decoration: underline; }
+@media (max-width: 760px) {
+  .site-row { grid-template-columns: 62px minmax(0, 1fr); }
+  .site-inquiry, .site-row span { grid-column: 2; }
+}

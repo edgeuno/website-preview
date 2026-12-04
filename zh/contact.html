@@ -48,16 +48,16 @@
   
 </div></section>
 <section><div class="wrap split" style="align-items:start;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
-  <form class="contact" id="contact-form">
+  <form class="contact" id="contact-form" data-location-label="站点">
     <label>名<input name="first" required autocomplete="given-name"></label>
     <label>姓<input name="last" required autocomplete="family-name"></label>
     <label>工作邮箱<input name="email" type="email" required autocomplete="email"></label>
     <label>公司<input name="company" required autocomplete="organization"></label>
     <label>国家/地区<select name="country" required><option value="">请选择</option><option>阿根廷</option><option>玻利维亚</option><option>巴西</option><option>智利</option><option>哥伦比亚</option><option>厄瓜多尔</option><option>德国</option><option>墨西哥</option><option>秘鲁</option><option>波多黎各</option><option>土耳其</option><option>英国</option><option>美国</option><option>其他</option></select></label>
     <label>咨询类型<select name="topic" required><option>销售</option><option>技术支持</option><option>媒体联络</option><option>一般咨询</option><option>意见反馈</option></select></label>
-    <label class="full">您需要什么？<select name="product"><option value="">暂不确定</option><option>IP 转接</option><option>Wave 波长</option><option>Ethernet Private Line 专线</option><option>Cloud Connect 云专线</option><option>裸金属</option><option>数据中心</option><option>DDoS 防护</option><option>AI 网络连接</option><option>EdgeUno Gamer</option><option>EdgeGPT</option><option>区块链与 Web3</option><option>云服务</option></select></label>
+    <label class="full">您需要什么？<select name="product"><option value="">暂不确定</option><option data-product="ip-transit">IP 转接</option><option data-product="wave">Wave 波长</option><option data-product="ethernet">Ethernet Private Line 专线</option><option data-product="cloud-connect">Cloud Connect 云专线</option><option data-product="bare-metal">裸金属</option><option data-product="data-centers">数据中心</option><option data-product="ddos-mitigation">DDoS 防护</option><option data-product="ai-connectivity">AI 网络连接</option><option data-product="gaming">EdgeUno Gamer</option><option data-product="edgegpt">EdgeGPT</option><option data-product="blockchain">区块链与 Web3</option><option data-product="cloud">云服务</option></select></label>
     <label class="full">留言<textarea name="message" required placeholder="目标市场、容量、A 端与 Z 端位置、时间安排"></textarea></label>
-    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" type="submit">发送 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><span class="fine" style="margin:0">将打开您的邮件客户端，并自动填好对应团队的收件地址。</span></div>
+    <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" type="submit">打开邮件草稿 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button><span class="fine" style="margin:0">将打开您的邮件客户端，并自动填好对应团队的收件地址。</span></div>
   </form>
   <div class="side">
     <div><h3>直接发邮件给对应团队</h3><div class="kv"><div><span>销售</span><span><a href="mailto:sales@edgeuno.com">sales@edgeuno.com</a></span></div><div><span>技术支持</span><span><a href="mailto:support@edgeuno.com">support@edgeuno.com</a></span></div><div><span>安全事件（CSIRT）</span><span><a href="mailto:csirt@edgeuno.com">csirt@edgeuno.com</a></span></div><div><span>安全运营中心</span><span><a href="mailto:soc@edgeuno.com">soc@edgeuno.com</a></span></div><div><span>媒体</span><span><a href="mailto:marketing@edgeuno.com">marketing@edgeuno.com</a></span></div></div><p class="fine">附件请通过邮件发送给技术支持。敏感信息请加密。</p></div>
