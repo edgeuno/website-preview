@@ -38,6 +38,9 @@ p { margin: 0; }
 .btn-primary:hover { background: var(--navy); }
 .btn-accent { background: var(--amber); color: var(--midnight); }
 .btn-accent:hover { background: #ffc15c; }
+.btn-light, .dark a.btn-light { background: var(--white); color: var(--midnight); }
+.btn-light:hover { background: var(--ice); }
+.signoff { color: var(--white); font-weight: 600; }
 .btn-ghost { border-color: var(--line); color: var(--midnight); background: var(--white); }
 .btn-ghost:hover { border-color: var(--midnight); }
 .dark .btn-ghost { background: transparent; border-color: rgba(255,255,255,.35); color: var(--white); }
@@ -270,7 +273,7 @@ form.contact input:focus, form.contact select:focus, form.contact textarea:focus
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 0.84rem; }
 .foot-base .badge { font: 500 0.78rem var(--mono); color: var(--sky); }
-.preview-note { background: var(--amber); color: var(--midnight); font-size: 0.82rem; font-weight: 500; text-align: center; padding: 7px 16px; }
+.preview-note { background: var(--ice); color: var(--midnight); font-size: 0.82rem; font-weight: 500; text-align: center; padding: 7px 16px; }
 
 /* Audience entry, specs, checklist, notes */
 html[lang^="zh"] body { font-family: "Outfit", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
