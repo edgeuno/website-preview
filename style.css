@@ -84,7 +84,7 @@ body.nav-open .burger span:nth-child(2) { opacity: 0; }
 body.nav-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* Sections */
-section { padding: clamp(56px, 8vw, 104px) 0; }
+section { padding: clamp(40px, 5vw, 72px) 0; }
 .sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 48px); max-width: 760px; }
 .dark { background: var(--midnight); color: var(--white); }
 .dark h1, .dark h2, .dark h3 { color: var(--white); }
@@ -99,7 +99,7 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 
 /* Hero */
 .hero { padding: 0; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 32px; align-items: center; min-height: min(calc(100vh - 68px), 700px); padding-top: 48px; padding-bottom: 48px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 32px; align-items: center; min-height: min(calc(100vh - 150px), 600px); padding-top: 36px; padding-bottom: 28px; }
 .hero-copy { display: grid; gap: 22px; justify-items: start; }
 .hero h1 em { font-style: normal; color: var(--amber); }
 .hero .lead { color: var(--ice); }
@@ -153,7 +153,7 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 
 /* Product families */
 .families { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.family { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.family { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .family > header h3 { font-size: 1.5rem; font-weight: 600; }
 .family > header p { font-size: 0.93rem; margin-top: 8px; max-width: 22ch; }
 .family-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 28px; }
@@ -216,7 +216,7 @@ a.row:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Page hero (inner pages) */
-.page-hero { padding: clamp(48px, 6vw, 84px) 0 clamp(44px, 5vw, 68px); }
+.page-hero { padding: clamp(40px, 4.5vw, 64px) 0 clamp(36px, 4vw, 52px); }
 .page-hero .wrap { display: grid; gap: 20px; justify-items: start; }
 .page-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); max-width: 19ch; }
 .page-hero .lead { color: var(--ice); }
@@ -282,7 +282,7 @@ form.contact input:focus, form.contact select:focus, form.contact textarea:focus
 .tags li { padding: 8px 14px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-weight: 500; color: var(--midnight); font-size: 0.93rem; }
 
 /* Footer */
-.site-footer { background: var(--midnight); color: var(--ice); padding: 64px 0 28px; font-size: 0.93rem; }
+.site-footer { background: var(--midnight); color: var(--ice); padding: 48px 0 24px; font-size: 0.93rem; }
 .site-footer a { color: var(--ice); text-decoration: none; } .site-footer a:hover { color: var(--white); text-decoration: underline; }
 .foot-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
 .foot-brand img { height: 48px; width: auto; content: url("logo-edgeuno-white.png"); } /* the official white logo file */
@@ -518,3 +518,7 @@ img, svg, video { max-width: 100%; }
 /* Build stamp: last update and version, at the very bottom */
 .build-stamp { font: 400 0.72rem var(--mono); letter-spacing: .03em; color: #D8F3F3; opacity: .6; }
 .foot-legal a { color: inherit; }
+
+/* Tighter layout: the status strip under the hero is its own short row, not a second full-height block */
+.hero .wrap + .wrap { display: block; min-height: 0; padding-top: 0; padding-bottom: 0; }
+.foot-base { margin-top: 32px; }
