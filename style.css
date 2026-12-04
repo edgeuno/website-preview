@@ -169,7 +169,7 @@ a.card:hover { border-color: var(--midnight); transform: translateY(-2px); }
 .fine { font-size: 0.84rem; opacity: .8; margin-top: 14px; }
 
 /* Solutions */
-.sol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
 /* Quotes */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
