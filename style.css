@@ -398,7 +398,7 @@ table.prices th.tier small { display: block; font-weight: 400; font-size: 0.76re
    Sea Blue the label and link colour. Bands that are dark in both themes, and the amber and white controls, keep the originals. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --white: #00004C; --midnight: #FFFFFF; --gray: #D8F3F3; --light: #000080; --sea-dark: #47AFB4;
+  --white: #00004C; --midnight: #FFFFFF; --gray: #FFFFFF; --light: #000080; --sea-dark: #47AFB4;
   --line: rgba(255,255,255,.16);
 }
 :root[data-theme="dark"] :is(.dark, .site-footer, .aud-card, .btn-accent, .btn-light, .skip, .preview-note, .cert) {
