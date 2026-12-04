@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Secrets: never commit these, keep .env.example with names only
+.env
+.env.*
+!.env.example
+
+# Dependencies, logs and coverage
+node_modules/
+npm-debug.log*
+coverage/
+
+# Claude Code local settings
+.claude/settings.local.json

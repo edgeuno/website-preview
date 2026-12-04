@@ -1,0 +1,32 @@
+/* Footer structure after Prism footer: brand + socials top-left, four link columns top-right, a hairline, one bottom row. EdgeUno colours and background are kept.
+   Selectors start with .site-footer because this file is imported before the rest of style.css. */
+.site-footer { padding: 72px 0 28px; }
+.site-footer .foot-brand img { height: 44px; }
+.site-footer .foot-brand p { margin-top: 12px; max-width: 30ch; line-height: 1.5; }
+.site-footer .foot-brand .descriptor { margin-top: 24px; max-width: 18ch; font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
+.site-footer .foot-soc { display: flex; flex-wrap: nowrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.site-footer .foot-soc a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s, box-shadow .25s; }
+.site-footer .foot-soc a:hover, .site-footer .foot-soc a:focus-visible { color: #fff; text-decoration: none; transform: translateY(-3px); background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.site-footer .foot-soc svg { width: 17px; height: 17px; }
+.site-footer .foot-langs { margin-top: 22px; }
+.site-footer .foot-grid h4 { margin: 4px 0 20px; font-size: 1.1rem; font-weight: 500; letter-spacing: -.01em; text-transform: none; }
+.site-footer .foot-grid ul:not(.foot-soc) { display: flex; flex-direction: column; gap: 12px; }
+.site-footer .foot-grid li { line-height: 1.25; }
+.site-footer .foot-grid ul:not(.foot-soc) a, .site-footer .foot-base a { padding-bottom: 2px; text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size .5s cubic-bezier(.2,.75,.2,1), color .3s; }
+.site-footer .foot-grid ul:not(.foot-soc) a:hover, .site-footer .foot-base a:hover { text-decoration: none; background-position: 0 100%; background-size: 100% 1px; }
+.site-footer .foot-base { align-items: center; gap: 10px 32px; margin-top: 64px; padding-top: 24px; font-size: .86rem; }
+.site-footer .foot-base > :first-child { margin-right: auto; }
+.site-footer .foot-base .build-stamp { opacity: .7; }
+@media (min-width: 1151px) {
+  .site-footer .foot-grid { grid-template-columns: minmax(260px, 1.5fr) 2.1fr 1.05fr 1.05fr 1.05fr; gap: 40px 36px; align-items: start; }
+  .site-footer .foot-grid > div:nth-child(2) ul:not(.foot-soc) { display: block; column-count: 2; column-gap: 36px; }
+  .site-footer .foot-grid > div:nth-child(2) li { break-inside: avoid; margin-bottom: 12px; }
+}
+@media (max-width: 720px) {
+  .site-footer { padding-top: 48px; }
+  .site-footer .foot-base { flex-direction: column; align-items: flex-start; }
+  .site-footer .foot-base > :first-child { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .site-footer .foot-soc a, .site-footer .foot-grid ul a, .site-footer .foot-base a { transition: none; } }

@@ -1,0 +1,54 @@
+/* "Three families on one backbone": Halyard-style dot-glyph tiles, families as tabs, products as the inner tiles. Loaded by index.html only. */
+.fam { container-type: inline-size; position: relative; overflow: hidden; color: #fff; padding: clamp(56px, 6.4cqi, 120px) 8cqi clamp(56px, 6cqi, 110px);
+  background: none; }
+.fam-head { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.fam-kick { padding: .35cqi .8cqi; border-radius: 99px; font: 500 max(10px, .78cqi) var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #030826; background: rgba(3,8,38,.06); box-shadow: inset 0 0 0 1px rgba(3,8,38,.22); }
+.fam h2 { margin-top: 1.6cqi; color: #030826; font-size: clamp(2rem, 3.6cqi, 3.6rem); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
+.fam-head p { margin-top: 1.1cqi; max-width: 40cqi; font-size: clamp(.95rem, 1.12cqi, 1.1rem); color: #1c2b5c; }
+.fam-tabs { position: relative; margin-top: 3.4cqi; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqi; }
+.fam-tabs button { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 1.4cqi; align-items: center; text-align: left; font: inherit; color: #fff; cursor: pointer;
+  padding: 1.8cqi 1.8cqi 1.6cqi; border: 0; border-radius: 1cqi; background: rgba(3,8,38,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: background .25s, box-shadow .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.fam-tabs button:hover { background: rgba(3,8,38,.58); transform: translateY(-2px); }
+.fam-tabs button[aria-selected="true"] { background: rgba(3,8,38,.72); box-shadow: inset 0 0 0 1px rgba(169,205,255,.7), 0 0 36px rgba(31,107,255,.45); }
+.fam-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -1.05cqi; width: 1.4cqi; height: 1.4cqi; background: rgba(3,8,38,.72); transform: translateX(-50%) rotate(45deg); box-shadow: 1px 1px 0 rgba(169,205,255,.5); }
+.fam svg { grid-row: 1 / 4; width: 3.8cqi; height: 3.8cqi; min-width: 38px; min-height: 38px; }
+.fam circle { fill: rgba(255,255,255,.28); }
+.fam circle.on { fill: #fff; animation: fam-tw 3.6s ease-in-out infinite; animation-delay: calc(var(--k) * -137ms); }
+.fam a:hover circle.on, .fam-tabs button[aria-selected="true"] circle.on { fill: #FBB03B; }
+@keyframes fam-tw { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.fam-tabs b { font-weight: 500; font-size: clamp(1.1rem, 1.7cqi, 1.6rem); letter-spacing: -.01em; }
+.fam-tabs small { font-size: max(12px, .95cqi); color: rgba(255,255,255,.72); line-height: 1.4; }
+.fam-tabs em { margin-top: .5cqi; font: 400 max(10px, .76cqi) var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #a9cdff; }
+.fam-grid { position: relative; list-style: none; margin: 2.4cqi 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqi; }
+.fam-grid[hidden] { display: none; }
+.fam-grid.n2 { grid-template-columns: repeat(2, 1fr); max-width: 50%; margin-inline: auto; }
+.fam-grid a { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; column-gap: 1.2cqi; row-gap: .5cqi; height: 100%; padding: 1.8cqi; border-radius: 1cqi; text-decoration: none; color: #fff;
+  background: rgba(3,8,38,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: background .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.fam-grid a:hover, .fam-grid a:focus-visible { background: rgba(3,8,38,.62); transform: translateY(-2px); }
+.fam-grid svg { grid-row: 1; width: 3cqi; height: 3cqi; min-width: 30px; min-height: 30px; }
+.fam-grid b { align-self: center; font-weight: 500; font-size: clamp(1rem, 1.25cqi, 1.2rem); letter-spacing: -.01em; }
+.fam-grid span { grid-column: 1 / 4; font-size: max(12px, .92cqi); line-height: 1.45; color: rgba(255,255,255,.72); }
+.fam-grid i { align-self: center; font-style: normal; color: #a9cdff; transition: transform .25s; }
+.fam-grid a:hover i { transform: translateX(3px); }
+.fam-js .fam-grid li { opacity: 0; }
+.fam-js .fam-grid.in li { animation: fam-in .65s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc((var(--c) + var(--r)) * 90ms); }
+@keyframes fam-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@container (max-width: 700px) {
+  .fam { padding: 18cqi 5cqi 14cqi; }
+  .fam h2 { font-size: 10cqi; margin-top: 5cqi; }
+  .fam-head p { max-width: none; margin-top: 3cqi; font-size: 3.8cqi; }
+  .fam-tabs { grid-template-columns: 1fr; gap: 2.4cqi; margin-top: 8cqi; }
+  .fam-tabs button { padding: 4cqi; border-radius: 3cqi; column-gap: 3.4cqi; }
+  .fam-tabs b { font-size: 4.8cqi; }
+  .fam-tabs small { font-size: 3.4cqi; }
+  .fam-tabs em { font-size: 2.6cqi; margin-top: 1.4cqi; }
+  .fam-tabs button[aria-selected="true"]::after { display: none; }
+  .fam svg { width: 11cqi; height: 11cqi; min-width: 0; min-height: 0; }
+  .fam-grid { grid-template-columns: 1fr 1fr; gap: 2.4cqi; margin-top: 5cqi; }
+  .fam-grid.n2 { max-width: none; }
+  .fam-grid a { padding: 3.4cqi; border-radius: 3cqi; column-gap: 2.4cqi; }
+  .fam-grid svg { width: 8cqi; height: 8cqi; }
+  .fam-grid b { font-size: 3.8cqi; }
+  .fam-grid span { font-size: 3cqi; }
+}
+@media (prefers-reduced-motion: reduce) { .fam *, .fam *::before { animation: none !important; transition: none !important; } .fam-js .fam-grid li { opacity: 1; } }

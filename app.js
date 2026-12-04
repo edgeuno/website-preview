@@ -273,3 +273,22 @@
     base.firstElementChild.appendChild(g);
   }
 })();
+/* Footer: LinkedIn and X move from the bottom row into square buttons under the brand. */
+(function () {
+  var brand = document.querySelector('.foot-brand'), base = document.querySelector('.foot-base');
+  if (!brand || !base || brand.querySelector('.foot-soc')) return;
+  var ICON = {
+    'linkedin.com': '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.6" cy="3.6" r="1.1" fill="currentColor"/><path d="M3.6 6.4v7M7 13.4V6.4M7 9.6c0-1.9 1.1-3.3 2.9-3.3 1.6 0 2.6 1 2.6 3v4.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    'x.com': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 2.4h3.3l7.5 11.2h-3.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 2.4 8.9 7M7.1 9 3 13.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+  };
+  var list = document.createElement('ul'); list.className = 'foot-soc';
+  Object.keys(ICON).forEach(function (host) {
+    var a = base.querySelector('a[href*="//' + (host === 'x.com' ? '' : 'www.') + host + '/"]'); if (!a) return;
+    var li = document.createElement('li'), btn = document.createElement('a');
+    btn.href = a.href; btn.setAttribute('aria-label', a.textContent); btn.innerHTML = ICON[host];
+    li.appendChild(btn); list.appendChild(li);
+    if (a.previousSibling && a.previousSibling.nodeType === 3) a.previousSibling.remove();
+    a.remove();
+  });
+  if (list.children.length) brand.insertBefore(list, brand.querySelector('.foot-langs'));
+})();
