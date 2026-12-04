@@ -379,6 +379,14 @@ table.prices th.tier small { display: block; font-weight: 400; font-size: 0.76re
 .term .c { color: rgba(216,243,243,.6); } .term .p { color: var(--sky); } .term b { color: var(--sky); font-weight: 500; font-size: 1.5rem; }
 .term .cursor { background: var(--sky); }
 
+/* Language flags */
+.flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,76,.18); flex: none; display: block; }
+[data-theme="dark"] .flag, .site-footer .flag { box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+.menu a.lang-opt { display: flex; align-items: center; gap: 12px; }
+.foot-langs { display: flex; gap: 12px; }
+.foot-langs a { display: block; border-radius: 3px; opacity: .85; } .foot-langs a:hover { opacity: 1; }
+.foot-langs .flag { width: 27px; height: 18px; }
+
 /* Theme toggle */
 .theme-toggle { flex: none; width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--midnight); cursor: pointer; transition: background .2s ease-out, border-color .2s ease-out; }
 .theme-toggle:hover { background: var(--light); border-color: var(--midnight); }
@@ -452,3 +460,11 @@ table.prices th.tier small { display: block; font-weight: 400; font-size: 0.76re
   .g4, .sol, .tools, .people { grid-template-columns: 1fr; }
   .hero-actions .btn, .cta-actions .btn { width: 100%; justify-content: center; }
 }
+
+/* Addresses open in Google Maps */
+.addr { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+.addr svg { display: inline; width: 13px; height: 13px; margin-left: 6px; vertical-align: -1px; fill: var(--sea-dark, #276F74); opacity: .75; }
+.addr:hover { color: var(--sea-dark, #276F74); text-decoration-color: currentColor; }
+.addr:hover svg { opacity: 1; }
+:root[data-theme="dark"] .addr svg { fill: var(--sky, #00FFFF); }
+:root[data-theme="dark"] .addr:hover { color: var(--sky, #00FFFF); }
