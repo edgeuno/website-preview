@@ -71,11 +71,21 @@
   };
   var plain = function (html) { return (new DOMParser().parseFromString(html || '', 'text/html').body.textContent || '').trim(); };
   var path = function (u) { try { return new URL(u, SITE).pathname.replace(/\/$/, ''); } catch (e) { return ''; } };
-  var failed = function (box, link) { box.innerHTML = ''; var p = document.createElement('p'), a = document.createElement('a'); a.href = link || SITE; a.textContent = 'Read this page on edgeuno.com'; p.appendChild(a); box.appendChild(p); };
+  var failed = function (box, link) { box.innerHTML = ''; var p = document.createElement('p'), a = document.createElement('a'); a.href = link || SITE; p.appendChild(document.createTextNode('This page has not been moved to the new site yet. ')); a.textContent = 'Read it on edgeuno.com'; p.appendChild(a); box.appendChild(p); };
   var day = function (iso) { try { return new Intl.DateTimeFormat(document.documentElement.lang || 'en', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso)); } catch (e) { return ''; } };
   [].forEach.call(document.querySelectorAll('.live'), function (box) {
     var rest = box.dataset.rest, slug = box.dataset.slug, link = box.dataset.link, generic = box.dataset.fromHash;
     if (generic) { var m = /^#(posts|news|success_story)\/([a-z0-9-]+)$/.exec(location.hash); if (!m) { failed(box, SITE + '/our-blog/'); return; } rest = m[1]; slug = m[2]; link = ''; }
+    if (/\/country\//.test(link || '')) { // legal documents are filed per country on the live site
+      fetch(API + 'country?slug=' + encodeURIComponent(slug) + '&_fields=id').then(function (r) { return r.json(); }).then(function (terms) {
+        if (!terms.length) throw 0; return fetch(API + 'legal_resource?per_page=100&country=' + terms[0].id + '&_fields=title,link');
+      }).then(function (r) { return r.json(); }).then(function (docs) {
+        if (!docs.length) throw 0; box.innerHTML = ''; var ul = document.createElement('ul');
+        docs.forEach(function (d) { var li = document.createElement('li'), a = document.createElement('a'), h = abs(d.link); if (!h) return; a.href = h; a.rel = 'noopener'; a.textContent = plain(d.title.rendered).replace(/-/g, ' '); li.appendChild(a); ul.appendChild(li); });
+        box.appendChild(ul);
+      }).catch(function () { failed(box, link); });
+      return;
+    }
     var bases = rest.split(','), i = 0;
     var next = function () {
       if (i >= bases.length) { failed(box, link); return; }
