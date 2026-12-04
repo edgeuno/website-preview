@@ -44,6 +44,7 @@ final class EdgeUno_Quote_Intake {
             request_key char(36) NOT NULL,
             fingerprint char(64) NOT NULL,
             reference varchar(24) NOT NULL,
+            email_key char(64) NOT NULL DEFAULT '',
             payload longtext NOT NULL,
             created_at datetime NOT NULL,
             mail_state varchar(12) NOT NULL DEFAULT 'pending',
@@ -59,6 +60,7 @@ final class EdgeUno_Quote_Intake {
             PRIMARY KEY  (id),
             UNIQUE KEY request_key (request_key),
             UNIQUE KEY reference (reference),
+            KEY email_key (email_key),
             KEY mail_queue (mail_state,mail_next),
             KEY crm_queue (crm_state,crm_next)
         ) $collation;");
@@ -176,6 +178,10 @@ final class EdgeUno_Quote_Intake {
         return $data;
     }
 
+    private static function email_key($email) {
+        return hash('sha256', strtolower(trim($email)));
+    }
+
     private static function receipt($row, $fingerprint) {
         if (!hash_equals((string) $row->fingerprint, $fingerprint)) {
             return self::error('request_id_conflict', 409);
@@ -243,11 +249,18 @@ final class EdgeUno_Quote_Intake {
             }
         }
         $reference = 'E1Q-' . strtoupper(bin2hex(random_bytes(8)));
-        $inserted = $wpdb->query($wpdb->prepare(
-            "INSERT INTO $table (request_key,fingerprint,reference,payload,created_at,crm_state)
-             VALUES (%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE id=id",
-            $key, $fingerprint, $reference, $json, gmdate('Y-m-d H:i:s'), $data['topic'] === 'sales' ? 'pending' : 'skip'
-        ));
+        // Database error logs must never include the SQL literal containing a person's submission.
+        $previous = $wpdb->suppress_errors(true);
+        try {
+            $inserted = $wpdb->query($wpdb->prepare(
+                "INSERT INTO $table (request_key,fingerprint,reference,email_key,payload,created_at,crm_state)
+                 VALUES (%s,%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE id=id",
+                $key, $fingerprint, $reference, self::email_key($data['email']), $json,
+                gmdate('Y-m-d H:i:s'), $data['topic'] === 'sales' ? 'pending' : 'skip'
+            ));
+        } finally {
+            $wpdb->suppress_errors($previous);
+        }
         // A readback also covers a competing identical request and an ambiguous write result.
         $stored = $wpdb->get_row($lookup);
         if (!$stored) {
@@ -351,6 +364,49 @@ final class EdgeUno_Quote_Intake {
         }
     }
 
+    public static function register_eraser($erasers) {
+        $erasers['edgeuno-quote-intake'] = array(
+            'eraser_friendly_name' => 'EdgeUno website inquiries',
+            'callback' => array(__CLASS__, 'erase_personal_data'),
+        );
+        return $erasers;
+    }
+
+    /** Called by the WordPress privacy workflow for an approved personal-data erasure request. */
+    public static function erase_personal_data($email, $page = 1) {
+        global $wpdb;
+        $result = array('items_removed' => false, 'items_retained' => false, 'messages' => array(), 'done' => true);
+        if (!is_email($email)) {
+            return $result;
+        }
+        $table = self::table();
+        $key = self::email_key($email);
+        $now = time();
+        // Remove in small batches; cleared rows drop out of the remaining result set immediately.
+        $count = $wpdb->query($wpdb->prepare(
+            "UPDATE $table SET payload='{}', email_key='', fingerprint='',
+             mail_state='erased', mail_lease='', mail_error='', crm_state='erased', crm_lease='', crm_error=''
+             WHERE email_key=%s AND (mail_state!='processing' OR mail_next<=%d)
+             AND (crm_state!='processing' OR crm_next<=%d) ORDER BY id LIMIT 50", $key, $now, $now
+        ));
+        if ($count === false) {
+            $result['items_retained'] = true;
+            $result['messages'][] = 'Local inquiry erasure could not complete. Retry from the WordPress privacy tools.';
+            return $result;
+        }
+        $result['items_removed'] = $count > 0;
+        if ($count > 0) {
+            $result['messages'][] = 'Local inquiry details were erased. Check team email and Zoho separately for previously delivered copies.';
+        }
+        if ($count === 50) {
+            $result['done'] = false;
+        } elseif ($wpdb->get_var($wpdb->prepare("SELECT id FROM $table WHERE email_key=%s LIMIT 1", $key))) {
+            $result['items_retained'] = true;
+            $result['messages'][] = 'Delivery of a matching inquiry is in progress. Retry erasure once delivery completes.';
+        }
+        return $result;
+    }
+
     public static function menu() {
         add_management_page('EdgeUno quote requests', 'EdgeUno quotes', 'manage_options', 'edgeuno-quotes', array(__CLASS__, 'admin'));
     }
@@ -445,5 +501,6 @@ add_action('rest_api_init', array('EdgeUno_Quote_Intake', 'routes'));
 add_filter('rest_pre_serve_request', array('EdgeUno_Quote_Intake', 'cors'), 99, 3);
 add_action(EdgeUno_Quote_Intake::CRON, array('EdgeUno_Quote_Intake', 'process'));
 add_action('edgeuno_quotes_process_soon', array('EdgeUno_Quote_Intake', 'process'));
+add_filter('wp_privacy_personal_data_erasers', array('EdgeUno_Quote_Intake', 'register_eraser'));
 add_action('admin_menu', array('EdgeUno_Quote_Intake', 'menu'));
 add_action('admin_post_edgeuno_quotes_retry', array('EdgeUno_Quote_Intake', 'retry'));

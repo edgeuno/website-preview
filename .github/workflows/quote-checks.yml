@@ -8,11 +8,19 @@ on:
       - ".github/workflows/quote-checks.yml"
       - "integrations/wordpress/edgeuno-quotes/**"
       - "tests/quotes-*.php"
+      - "tests/quotes-ui.cjs"
+      - "buyer-contact.*"
+      - "contact.html"
+      - "*/contact.html"
   pull_request:
     paths:
       - ".github/workflows/quote-checks.yml"
       - "integrations/wordpress/edgeuno-quotes/**"
       - "tests/quotes-*.php"
+      - "tests/quotes-ui.cjs"
+      - "buyer-contact.*"
+      - "contact.html"
+      - "*/contact.html"
 
 permissions:
   contents: read
@@ -53,3 +61,22 @@ jobs:
           cp -r integrations/wordpress/edgeuno-quotes "$QUOTE_TEST_WP_DIR/wp-content/plugins/"
           php tests/quotes-wordpress.php install
           php tests/quotes-wordpress.php test
+          QUOTE_TEST_HTTP_FIXTURE=1 php -S 127.0.0.1:18080 tests/quotes-wordpress.php > "$RUNNER_TEMP/quote-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          api=http://127.0.0.1:18080/wp-json/edgeuno-quotes/v1
+          curl -fsS --retry 5 --retry-connrefused "$api/status" | php -r '$s = json_decode(stream_get_contents(STDIN), true); exit(($s["accepting"] ?? false) === true ? 0 : 1);'
+          curl -fsS -o /dev/null -D "$RUNNER_TEMP/quote-cors" -X OPTIONS -H 'Origin: https://edgeuno.github.io' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: Content-Type' "$api/requests"
+          grep -Eiq '^Access-Control-Allow-Origin: https://edgeuno[.]github[.]io[[:space:]]*$' "$RUNNER_TEMP/quote-cors"
+          grep -Eiq '^Access-Control-Allow-Methods:.*POST' "$RUNNER_TEMP/quote-cors"
+          grep -Eiq '^Access-Control-Allow-Headers:.*Content-Type' "$RUNNER_TEMP/quote-cors"
+          curl -fsS -o /dev/null -D "$RUNNER_TEMP/quote-denied" -H 'Origin: https://unrelated.example' "$api/status"
+          if grep -Eiq '^Access-Control-Allow-Origin:' "$RUNNER_TEMP/quote-denied"; then exit 1; fi
+      - name: Exercise the localized quote form in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/quote-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python3 -m http.server 18081 --bind 127.0.0.1 > "$RUNNER_TEMP/quote-ui.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:18081/contact.html -o /dev/null
+          NODE_PATH="$RUNNER_TEMP/quote-browser/node_modules" CHROME_BIN="$(command -v google-chrome)" node tests/quotes-ui.cjs

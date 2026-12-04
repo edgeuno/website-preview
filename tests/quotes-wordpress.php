@@ -1,6 +1,8 @@
 <?php
 /* Exercise the real WordPress REST router against the dedicated local CI database. */
-if (PHP_SAPI !== 'cli' || !in_array($argv[1] ?? '', array('install', 'test'), true)) {
+$http_fixture = PHP_SAPI === 'cli-server' && getenv('QUOTE_TEST_HTTP_FIXTURE') === '1' && ($_SERVER['REMOTE_ADDR'] ?? '') === '127.0.0.1';
+$mode = $http_fixture ? 'http' : ($argv[1] ?? '');
+if (!$http_fixture && (PHP_SAPI !== 'cli' || !in_array($mode, array('install', 'test'), true))) {
     exit(1);
 }
 $wp_dir = realpath((string) getenv('QUOTE_TEST_WP_DIR'));
@@ -21,11 +23,11 @@ define('WP_SITEURL', WP_HOME);
 define('DISABLE_WP_CRON', true);
 define('WP_HTTP_BLOCK_EXTERNAL', true);
 $_SERVER['HTTP_HOST'] = 'quote-tests.invalid';
-$_SERVER['REQUEST_URI'] = '/';
+$_SERVER['REQUEST_URI'] = $_SERVER['REQUEST_URI'] ?? '/';
 $_SERVER['REMOTE_ADDR'] = '192.0.2.22';
 $_SERVER['HTTPS'] = 'on';
 $table_prefix = 'quote_qa_';
-if ($argv[1] === 'install') {
+if ($mode === 'install') {
     define('WP_INSTALLING', true);
 }
 require ABSPATH . 'wp-settings.php';
@@ -36,7 +38,17 @@ add_filter('pre_http_request', function () {
 }, PHP_INT_MAX);
 add_filter('pre_wp_mail', '__return_true');
 
-if ($argv[1] === 'install') {
+if ($http_fixture) {
+    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    if (strpos($path, '/wp-json/edgeuno-quotes/') !== 0) {
+        http_response_code(404);
+        exit;
+    }
+    define('REST_REQUEST', true);
+    rest_get_server()->serve_request(substr($path, strlen('/wp-json')));
+    exit;
+}
+if ($mode === 'install') {
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     wp_install('Quote fixtures', 'quote-test-admin', 'nobody@example.test', false, '', wp_generate_password(32));
     exit(0);
@@ -144,3 +156,17 @@ status_is(api_request('POST', 'requests', array_merge($quote, array('requestId' 
 status_is(api_request('POST', 'requests', $quote), 200, 'Rate-limit exhaustion does not hide an existing receipt');
 quote_check($count() === 10, 'Blocked request did not create a record');
 echo "Verified email rate limits, distinct inquiries and replay after limit.\n";
+
+/* Local privacy erasure removes contact information and prevents queued redelivery. */
+$erasers = apply_filters('wp_privacy_personal_data_erasers', array());
+$registered = array_filter($erasers, function ($eraser) {
+    return is_array($eraser['callback']) && $eraser['callback'][0] === 'EdgeUno_Quote_Intake';
+});
+quote_check(count($registered) === 1, 'Local WordPress privacy eraser is registered');
+$erased = EdgeUno_Quote_Intake::erase_personal_data($quote['email']);
+quote_check($erased['items_removed'] === true && $erased['done'] === true, 'WordPress erased the buyer’s idle local inquiries');
+$remaining = $wpdb->get_var("SELECT COUNT(*) FROM $table WHERE payload LIKE '%buyer@example.test%'");
+quote_check((int) $remaining === 0, 'Raw buyer data was cleared');
+quote_check($delivery_row()->mail_state === 'erased' && $delivery_row()->crm_state === 'erased', 'Erased jobs cannot deliver');
+status_is(api_request('POST', 'requests', $quote), 409, 'A stale client replay cannot repopulate an erased record');
+echo "Verified personal-data erasure, durable replay protection and suppressed delivery.\n";

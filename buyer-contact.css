@@ -1,22 +1,22 @@
-.contact-layout {
-  align-items: start;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-}
+.contact-layout { align-items: start; grid-template-columns: minmax(0, 1.25fr) minmax(0,.75fr); }
 .contact-panel { min-width: 0; }
-#project-request [hidden], #project-request[hidden] { display: none; }
-#project-request h2 { margin-bottom: .4em; }
-#project-request p { margin: 0 0 .8rem; }
-#project-request textarea { min-height: 6rem; }
-#project-request :is(input, select, textarea, button, a):focus-visible {
-  outline: 3px solid var(--midnight);
-  outline-offset: 2px;
-}
-#manual-brief p:last-child { margin-top: .75rem; }
-@media (max-width: 760px) {
-  .contact-layout, form#project-request { grid-template-columns: minmax(0, 1fr); }
-}
-#brief-preview summary { width: fit-content; cursor: pointer; }
-#brief-preview textarea { display: block; margin: .6rem 0; }
-#copy-brief { background: transparent; border: 0; padding: .3rem 0; cursor: pointer; font: inherit; }
-#copy-result { margin-inline-start: .8rem; }
+.contact-panel [hidden] { display:none !important; }
+#project-request h2, #project-request h3 { margin: 0 0 .25em; }
+#project-request p { margin: 0; }
+#project-request a { text-underline-offset: .18em; }
+#project-request .quote-section { margin: .9rem 0 0; }
+#project-request :is(input,select,button,a,summary,pre):focus-visible,
+.quote-receipt:focus-visible { outline: 3px solid var(--sea-dark); outline-offset: 3px; }
+#project-request details { min-width:0; }
+#project-request details > summary { cursor: pointer; width: fit-content; min-height: 44px; padding-block: .55rem; font-weight: 600; }
+.quote-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding-block: 8px; }
+#project-request label.quote-consent { display: flex; align-items: start; gap: 10px; }
+#project-request .quote-consent input { width: 1.1rem; height: 1.1rem; margin: .15em 0 0; flex: none; }
+.quote-brief { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: .8rem; background: var(--light); }
+.quote-secondary { cursor:pointer; min-height:44px; border:0; background: transparent; padding: .25rem; font: inherit; color: var(--midnight); text-decoration: underline; text-underline-offset: .18em; }
 .request-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+#copy-result { margin-inline-start: .5rem; }
+#quote-alert, .quote-receipt { border-inline-start: 3px solid var(--sea-dark); padding: 1rem; background: var(--light); }
+.quote-receipt p { margin-block: .75rem; }
+#quote-reference { font-family: var(--mono); }
+@media (max-width:760px) { .contact-layout, form#project-request, .quote-grid { grid-template-columns: minmax(0,1fr); } }
