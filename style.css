@@ -9,7 +9,7 @@
   --ice: #D8F3F3; --sky: #00FFFF; --amber: #FBB03B; --light: #F7F7F7; --gray: #3E3E3E; --white: #FFFFFF;
   --line: #E3E6EC; --line-dark: rgba(255,255,255,.14);
   --font: "Outfit", "Roboto", Arial, sans-serif; --mono: "Roboto Mono", Consolas, Menlo, monospace;
-  --wrap: 1200px; --gutter: 24px; --radius: 10px;
+  --wrap: 1320px; --gutter: 24px; --radius: 10px;
   --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='41.57' height='72'%3E%3Cpath d='M20.78 0L41.57 12V36L20.78 48L0 36V12ZM20.78 48V72' fill='none' stroke='%2347AFB4' stroke-width='1'/%3E%3C/svg%3E");
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -25,7 +25,7 @@ p { margin: 0; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sea-dark); }
-.lead { font-size: clamp(1.05rem, 1.4vw, 1.22rem); line-height: 1.55; max-width: 62ch; }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.22rem); line-height: 1.55; max-width: 70ch; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--amber); color: var(--midnight); padding: 10px 16px; z-index: 100; font-weight: 600; }
 .skip:focus { left: 12px; top: 12px; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
@@ -218,7 +218,7 @@ a.row:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* Page hero (inner pages) */
 .page-hero { padding: clamp(40px, 4.5vw, 64px) 0 clamp(36px, 4vw, 52px); }
 .page-hero .wrap { display: grid; gap: 20px; justify-items: start; }
-.page-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); max-width: 19ch; }
+.page-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); max-width: 22ch; }
 .page-hero .lead { color: var(--ice); }
 .crumbs { font-size: 0.86rem; color: var(--sea); display: flex; gap: 8px; align-items: center; }
 .crumbs span:last-child { color: var(--ice); }
@@ -522,3 +522,17 @@ img, svg, video { max-width: 100%; }
 /* Tighter layout: the status strip under the hero is its own short row, not a second full-height block */
 .hero .wrap + .wrap { display: block; min-height: 0; padding-top: 0; padding-bottom: 0; }
 .foot-base { margin-top: 32px; }
+
+/* Use the width: page headers put their key facts beside the headline, and short card rows stretch to fill the row */
+@media (min-width: 1000px) {
+  .page-hero .wrap:has(> .chips) { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); column-gap: 56px; }
+  .page-hero .wrap:has(> .chips) > * { grid-column: 1; }
+  .page-hero .wrap:has(> .chips) > .chips { grid-column: 2; grid-row: 2 / span 3; align-self: center; width: 100%; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0; padding-left: 28px; border-left: 1px solid var(--line-dark); }
+  .page-hero .wrap:has(> .chips) > .chips li { border: 0; border-bottom: 1px solid var(--line-dark); border-radius: 0; padding: 13px 0; font-size: .92rem; }
+  .page-hero .wrap:has(> .chips) > .chips li:last-child { border-bottom: 0; }
+  .g3:has(> :nth-child(2):last-child), .sol:has(> :nth-child(2):last-child), .quotes:has(> :nth-child(2):last-child), .routes:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .g4:has(> :nth-child(3):last-child), .tools:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .g4:has(> :nth-child(2):last-child), .tools:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .sol:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+}
+.foot-grid { gap: 24px 32px; }
