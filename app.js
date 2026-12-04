@@ -136,7 +136,7 @@
   var lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
   var T = {
     en: { open: 'Chat with us', title: 'EdgeUno', sub: 'Usually replies within one business day', close: 'Close',
-      hi: 'Hi, welcome to EdgeUno. What are you looking for?', teaser: 'Need a hand? Tell us what you are building.',
+      hi: 'Hi, welcome to EdgeUno. What are you looking for?', ctx: 'Hi, welcome to EdgeUno. I see you are looking at {x}. Is that what you need, or something else?', teaser: 'Need a hand? Tell us what you are building.',
       needs: ['Connectivity', 'Cloud or bare metal', 'GPU', 'DDoS protection', 'Just looking'],
       where: 'Got it. Which country or city do you need it in?', places: ['Brazil', 'Mexico', 'Colombia', 'Chile', 'Somewhere else'],
       wherePh: 'Country or city', self: 'Good to know: you can order this online today.', selfLink: 'See pricing',
@@ -148,7 +148,7 @@
       sent: 'Thank you. Our sales team has your request and will write back.', fail: 'That did not go through. You can write to us at ', bye: 'All good. Enjoy the site.',
       subject: 'Website enquiry', f: ['Need', 'Where', 'Name', 'Company', 'Email', 'Note', 'Page', 'Language'] },
     es: { open: 'Hablar con nosotros', title: 'EdgeUno', sub: 'Solemos responder en un día hábil', close: 'Cerrar',
-      hi: 'Hola, bienvenido a EdgeUno. ¿Qué estás buscando?', teaser: '¿Te ayudamos? Cuéntanos qué estás construyendo.',
+      hi: 'Hola, bienvenido a EdgeUno. ¿Qué estás buscando?', ctx: 'Hola, bienvenido a EdgeUno. Veo que estás mirando {x}. ¿Es lo que necesitas, o buscas otra cosa?', teaser: '¿Te ayudamos? Cuéntanos qué estás construyendo.',
       needs: ['Conectividad', 'Cloud o bare metal', 'GPU', 'Protección DDoS', 'Solo estoy mirando'],
       where: 'Entendido. ¿En qué país o ciudad lo necesitas?', places: ['Brasil', 'México', 'Colombia', 'Chile', 'Otro lugar'],
       wherePh: 'País o ciudad', self: 'Buena noticia: esto se puede pedir en línea hoy mismo.', selfLink: 'Ver precios',
@@ -160,7 +160,7 @@
       sent: 'Gracias. Nuestro equipo de ventas recibió tu solicitud y te escribirá.', fail: 'No se pudo enviar. Puedes escribirnos a ', bye: 'Todo bien. Disfruta el sitio.',
       subject: 'Consulta desde el sitio web', f: ['Necesidad', 'Dónde', 'Nombre', 'Empresa', 'Correo', 'Nota', 'Página', 'Idioma'] },
     pt: { open: 'Fale com a gente', title: 'EdgeUno', sub: 'Costumamos responder em um dia útil', close: 'Fechar',
-      hi: 'Olá, bem-vindo à EdgeUno. O que você procura?', teaser: 'Precisa de ajuda? Conte o que você está construindo.',
+      hi: 'Olá, bem-vindo à EdgeUno. O que você procura?', ctx: 'Olá, bem-vindo à EdgeUno. Vi que você está olhando {x}. É isso que você precisa, ou procura outra coisa?', teaser: 'Precisa de ajuda? Conte o que você está construindo.',
       needs: ['Conectividade', 'Cloud ou bare metal', 'GPU', 'Proteção DDoS', 'Só estou olhando'],
       where: 'Entendi. Em qual país ou cidade você precisa?', places: ['Brasil', 'México', 'Colômbia', 'Chile', 'Outro lugar'],
       wherePh: 'País ou cidade', self: 'Boa notícia: dá para contratar isso online hoje mesmo.', selfLink: 'Ver preços',
@@ -172,7 +172,7 @@
       sent: 'Obrigado. Nosso time de vendas recebeu seu pedido e vai responder.', fail: 'Não foi possível enviar. Escreva para ', bye: 'Tudo certo. Aproveite o site.',
       subject: 'Contato pelo site', f: ['Necessidade', 'Onde', 'Nome', 'Empresa', 'E-mail', 'Observação', 'Página', 'Idioma'] },
     zh: { open: '在线咨询', title: 'EdgeUno', sub: '通常在一个工作日内回复', close: '关闭',
-      hi: '您好，欢迎访问 EdgeUno。请问您需要什么？', teaser: '需要帮忙吗？告诉我们您的业务需求。',
+      hi: '您好，欢迎访问 EdgeUno。请问您需要什么？', ctx: '您好，欢迎访问 EdgeUno。看到您正在了解 {x}。这是您需要的，还是想找别的？', teaser: '需要帮忙吗？告诉我们您的业务需求。',
       needs: ['网络连接', '云服务器或裸金属', 'GPU', 'DDoS 防护', '随便看看'],
       where: '好的。您需要在哪个国家或城市部署？', places: ['巴西', '墨西哥', '哥伦比亚', '智利', '其他地区'],
       wherePh: '国家或城市', self: '提示：这项服务现在就可以在线下单。', selfLink: '查看价格',
@@ -207,7 +207,9 @@
   var field = function (ph, type, auto) { var i = el(type === 'area' ? 'textarea' : 'input', 'chat-in'); if (type !== 'area') i.type = type || 'text'; else i.rows = 2;
     i.placeholder = ph; i.setAttribute('aria-label', ph); if (auto) i.autocomplete = auto; return i; };
 
-  var askNeed = function () { say(t.hi); chips(t.needs, function (label, i) { state.need = label; say(label, 'me');
+  var PRODUCT = /\/(ip-transit|wave|ethernet|cloud-connect|cloud|vpc|bare-metal|gpu|inference-exchange|white-label|ddos-mitigation|backup|low-latency|anti-ddos|enter-latam|data-residency|ai-connectivity|gaming|edgegpt|pricing)\.html$/.test(location.pathname);
+  var topic = (document.title || '').split('|')[0].trim();
+  var askNeed = function () { say(PRODUCT && topic ? t.ctx.replace('{x}', topic) : t.hi); chips(t.needs, function (label, i) { state.need = label; say(label, 'me');
     if (i === 4) { say(t.look); return askContact(); }
     if (SELF.indexOf(i) > -1) { var m = say(t.self + ' '); var a = el('a', '', t.selfLink + ' →'); a.href = base + (lang === 'en' ? '' : { es: 'es/', pt: 'pt-br/', zh: 'zh/' }[lang]) + 'pricing.html'; m.appendChild(a); }
     askWhere(); }); };
@@ -233,16 +235,16 @@
       window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(t.subject + ': ' + (state.need || '') + (vals[3] ? ' (' + vals[3] + ')' : '')) + '&body=' + encodeURIComponent(lines);
     }; };
 
+  var sget = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  var sset = function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} };
   var open = function () { teaser.hidden = true; panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); launch.classList.add('on'); set('e1-chat-seen', '1');
     if (!started) { started = true; askNeed(); } };
-  var close = function () { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.classList.remove('on'); launch.focus(); };
+  var close = function () { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.classList.remove('on'); sset('e1-chat-closed', '1'); };
   launch.onclick = function () { panel.hidden ? open() : close(); };
   teaser.onclick = open; x.onclick = close;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
 
-  // Proactive, once per visitor: a short teaser after a while. It never opens the panel on its own.
-  if (!get('e1-chat-seen') && !get('e1-chat')) {
-    var hot = /pricing|contact|cloud|vpc|bare-metal|gpu|ip-transit|ddos|wave|ethernet/.test(location.pathname);
-    setTimeout(function () { if (panel.hidden) { teaser.hidden = false; set('e1-chat-seen', '1'); setTimeout(function () { teaser.hidden = true; }, 14000); } }, hot ? 12000 : 30000);
-  }
+  // Proactive: the assistant opens by itself shortly after the page loads and asks the first question.
+  // Once the visitor closes it, it stays closed for the rest of that visit; after a lead is sent it does not reopen.
+  if (!sget('e1-chat-closed') && get('e1-chat') !== 'done') setTimeout(function () { if (panel.hidden) open(); }, 1500);
 })();
