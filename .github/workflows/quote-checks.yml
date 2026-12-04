@@ -1,0 +1,55 @@
+name: Quote checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, quote-intake-check]
+    paths:
+      - ".github/workflows/quote-checks.yml"
+      - "integrations/wordpress/edgeuno-quotes/**"
+      - "tests/quotes-*.php"
+  pull_request:
+    paths:
+      - ".github/workflows/quote-checks.yml"
+      - "integrations/wordpress/edgeuno-quotes/**"
+      - "tests/quotes-*.php"
+
+permissions:
+  contents: read
+
+jobs:
+  quote-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: quote_tests
+          MARIADB_USER: quote_fixture
+          MARIADB_PASSWORD: quote_ci_only
+          MARIADB_ROOT_PASSWORD: quote_ci_root_only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP and the mocked Zoho adapter
+        run: |
+          php --ri mysqli
+          find integrations/wordpress/edgeuno-quotes tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+          php tests/quotes-zoho.php
+      - name: Verify REST requests against disposable WordPress and MariaDB
+        env:
+          QUOTE_TEST_DB_PORT: ${{ job.services.database.ports[3306] }}
+        run: |
+          export QUOTE_TEST_WP_DIR="$RUNNER_TEMP/quote-wp"
+          mkdir -p "$QUOTE_TEST_WP_DIR"
+          curl --fail --silent --show-error --location --retry 3 https://wordpress.org/wordpress-6.9.1.tar.gz -o "$RUNNER_TEMP/quote-wp.tar.gz"
+          echo "2914d37c00597e6216a88f90e22b1b4c7bbd09e8  $RUNNER_TEMP/quote-wp.tar.gz" | sha1sum --check
+          tar -xzf "$RUNNER_TEMP/quote-wp.tar.gz" --strip-components=1 -C "$QUOTE_TEST_WP_DIR"
+          cp -r integrations/wordpress/edgeuno-quotes "$QUOTE_TEST_WP_DIR/wp-content/plugins/"
+          php tests/quotes-wordpress.php install
+          php tests/quotes-wordpress.php test
