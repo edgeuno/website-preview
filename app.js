@@ -248,3 +248,14 @@
   // Once the visitor closes it, it stays closed for the rest of that visit; after a lead is sent it does not reopen.
   if (!sget('e1-chat-closed') && get('e1-chat') !== 'done') setTimeout(function () { if (panel.hidden) open(); }, 1500);
 })();
+
+/* Build stamp */
+(function () {
+  var B = {"v":"0.34","iso":"2026-12-04T12:38:59.927Z","time":"07:38","date":{"en":"4 Dec 2026","es":"4 dic 2026","pt":"4 de dez. de 2026","zh":"2026年12月4日"}}, lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+  var L = { en: ['Updated', 'Version'], es: ['Actualizado', 'Versión'], pt: ['Atualizado', 'Versão'], zh: ['更新于', '版本'] }[lang] || ['Updated', 'Version'];
+  var base = document.querySelector('.foot-base'); if (!base || document.querySelector('.build-stamp')) return;
+  var p = document.createElement('p'); p.className = 'build-stamp';
+  var t = document.createElement('time'); t.dateTime = B.iso; t.textContent = (B.date[lang] || B.date.en) + ', ' + B.time + ' ET';
+  p.appendChild(document.createTextNode(L[0] + ' ')); p.appendChild(t); p.appendChild(document.createTextNode(' · ' + L[1] + ' ' + B.v));
+  base.parentNode.insertBefore(p, base.nextSibling);
+})();

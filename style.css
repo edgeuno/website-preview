@@ -514,3 +514,6 @@ img, svg, video { max-width: 100%; }
 .chat-err { font-size: .82rem; color: #B3261E; margin: 0; }
 @media (max-width: 520px) { .chat-panel { right: 12px; bottom: 80px; max-height: calc(100vh - 96px); } .chat-launch { right: 14px; bottom: 14px; } .chat-teaser { right: 76px; bottom: 22px; max-width: 220px; } }
 @media print { .chat-launch, .chat-teaser, .chat-panel { display: none; } }
+
+/* Build stamp: last update and version, at the very bottom */
+.build-stamp { margin: 14px 0 0; font: 400 0.7rem var(--mono); letter-spacing: .04em; color: #D8F3F3; opacity: .5; text-align: right; }
